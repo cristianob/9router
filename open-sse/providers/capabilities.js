@@ -339,6 +339,7 @@ export const PROVIDER_CAPABILITIES = {
   },
   "codex": {
     "gpt-6.2-sol":               { vision: true, reasoning: true, search: true, thinkingFormat: "openai", contextWindow: 500000, maxOutput: 128000 },
+    "gpt-6.3-astra":             { vision: true, reasoning: true, search: true, thinkingFormat: "openai", contextWindow: 272000, maxOutput: 128000 },
     "gpt-6.2-astra":             { vision: true, reasoning: true, search: true, thinkingFormat: "openai", contextWindow: 272000, maxOutput: 128000 },
     "gpt-6-astra":               { vision: true, reasoning: true, search: true, thinkingFormat: "openai", contextWindow: 272000, maxOutput: 128000 },
     "gpt-6-sol":                 { vision: true, reasoning: true, search: true, thinkingFormat: "openai", contextWindow: 272000, maxOutput: 128000 },
@@ -895,7 +896,7 @@ export function getCapabilitiesForModel(provider, model) {
 
   // Canonical exact lookup strips vendor prefix: "anthropic/claude-opus-4.7" -> "claude-opus-4.7".
   const baseModel = model.includes("/") ? model.split("/").pop() : model;
-  const codexModel = /^(gpt-6\.2-(?:sol|astra))\([^()]+\)\s*$/.exec(baseModel)?.[1];
+  const codexModel = /^(gpt-6\.(?:2-(?:sol|astra)|3-astra))\([^()]+\)\s*$/.exec(baseModel)?.[1];
   if ((provider === "codex" || provider === "cx") && codexModel) {
     return { ...DEFAULT_CAPABILITIES, ...PROVIDER_CAPABILITIES.codex[codexModel] };
   }

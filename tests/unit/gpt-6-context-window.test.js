@@ -20,6 +20,14 @@ describe("gpt-6 / gpt-5.4+ context windows", () => {
     }
     expect(getCapabilitiesForModel("openai", id).contextWindow).toBe(API_WINDOW);
   });
+  // gpt-6.3-astra is Codex-only here (no API pricing or window published as of 2026-12-13).
+  it("gives gpt-6.3-astra the Codex 272K window", () => {
+    for (const provider of ["cx", "codex"]) {
+      const expected = { ...getCapabilitiesForModel(provider, "gpt-6-astra"), contextWindow: 272000 };
+      expect(getCapabilitiesForModel(provider, "gpt-6.3-astra")).toEqual(expected);
+      for (const level of getThinkingLevels("codex", "gpt-6.3-astra")) expect(getCapabilitiesForModel(provider, `gpt-6.3-astra(${level})`)).toEqual(expected);
+    }
+  });
   it("reports the 1.05M API window for gpt-6 models on ordinary providers", () => {
     for (const [provider, model] of [
       ["github", "gpt-6-luna"],
